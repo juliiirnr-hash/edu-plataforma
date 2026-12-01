@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@noeg/uselocalstorage": "^1.0.3",
+    "react-markdown": "^10.1.0",
+    "react-storage-complete": "^1.1.13",
+    "reltype": "^0.1.9",
+    "zod": "^4.6.5"
+  }
+}

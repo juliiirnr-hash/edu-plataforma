@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "courses": [
+    {
+      "id": "bd1-mysql",
+      "file": "/content/bd1-mysql.json",
+      "title": "Bases de Datos 1 - MySQL",
+      "description": "Introducción a bases de datos relacionales con MySQL",
+      "category": "database",
+      "level": "beginner",
+      "estimatedHours": 40,
+      "publishedAt": "2026-10-01"
+    },
+    {
+      "id": "bd2-postgres-nosql",
+      "file": "/content/bd2-postgres-nosql.json",
+      "title": "Bases de Datos 2 - PostgreSQL + NoSQL",
+      "description": "Bases de datos avanzadas con PostgreSQL y NoSQL",
+      "category": "database",
+      "level": "intermediate",
+      "estimatedHours": 50,
+      "publishedAt": "2026-10-01"
+    }
+  ]
+}

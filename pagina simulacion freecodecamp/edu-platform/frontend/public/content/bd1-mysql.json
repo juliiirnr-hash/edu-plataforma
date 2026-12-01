@@ -1,0 +1,415 @@
+{
+  "id": "bd1-mysql",
+  "title": "Bases de Datos 1 - MySQL",
+  "description": "Introducción a bases de datos relacionales con MySQL. Modelado ER, SQL, normalización y consultas avanzadas.",
+  "language": "es",
+  "difficulty": "beginner",
+  "estimatedHours": 40,
+  "author": "Equipo Educativo",
+  "units": [
+    {
+      "id": "unit-1",
+      "title": "Introducción a Bases de Datos",
+      "type": "teorico-quiz",
+      "order": 1,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Introducción a Bases de Datos\n\nUna **base de datos** es una colección organizada de datos que se puede acceder, gestionar y actualizar de forma eficiente.\n\n## ¿Por qué usar una base de datos?\n\n- Almacenamiento persistente de información\n- Acceso rápido y estructurado a los datos\n- Integridad y consistencia de la información\n- Compartición de datos entre múltiples usuarios y aplicaciones\n\n## Tipos de bases de datos\n\n- **Relacionales (SQL):** Organizan datos en tablas con filas y columnas. Ejemplos: MySQL, PostgreSQL, SQL Server, Oracle.\n- **No relacionales (NoSQL):** Almacenan datos en formatos flexibles como documentos, claves-valor o grafos. Ejemplos: MongoDB, Redis, Cassandra.\n\nEn este curso nos enfocaremos en bases de datos relacionales con MySQL.\n\n## Componentes principales\n\n- **Tablas:** Estructuras que almacenan datos en filas y columnas.\n- **Registros:** Filas individuales en una tabla.\n- **Campos:** Columnas que definen el tipo de dato almacenado.\n- **Consultas SQL:** Lenguaje para consultar y manipular datos en bases de datos relacionales.\n\n---\n\n## ¿Listo para comenzar?\n\nAhora que entiendes qué es una base de datos, responde la siguiente pregunta para continuar.",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q1",
+            "question": "¿Qué es una base de datos?",
+            "options": [
+              { "id": "a", "text": "Una colección organizada de datos", "correct": true },
+              { "id": "b", "text": "Un archivo de texto", "correct": false },
+              { "id": "c", "text": "Un programa de edición", "correct": false },
+              { "id": "d", "text": "Un navegador web", "correct": false }
+            ],
+            "explanation": "Una base de datos es una colección organizada de datos que permite almacenar, recuperar y gestionar información de forma estructurada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-2",
+      "title": "Modelo Entidad-Relación (ER)",
+      "type": "teorico-quiz",
+      "order": 2,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Modelo Entidad-Relación (ER)\n\nEl **Modelo Entidad-Relación (ER)** es una herramienta de modelado conceptual que permite representar la estructura de una base de datos de forma visual y comprensible.\n\n## Componentes del modelo ER\n\n### Entidades\nUna **entidad** es un objeto o concepto del mundo real que tiene existencia independiente y se desea representar en la base de datos. Ejemplos: Cliente, Producto, Pedido, Empleado.\n\n### Atributos\nLos **atributos** son las propiedades o características de una entidad. Ejemplo: para la entidad Cliente, los atributos pueden ser: id_cliente, nombre, email, telefono.\n\n### Relaciones\nLas **relaciones** describen cómo se asocian dos o más entidades. Ejemplo: un Cliente realiza un Pedido, un Producto pertenece a una Categoría.\n\n## Tipos de cardinalidad\n\n- **1 a 1 (1:1):** Una instancia de una entidad se relaciona con una única instancia de otra entidad.\n- **1 a muchos (1:N):** Una instancia de una entidad se relaciona con muchas instancias de otra entidad.\n- **Muchos a muchos (M:N):** Muchas instancias de una entidad se relacionan con muchas instancias de otra entidad.\n\n---\n\n## Ejemplo práctico\n\nUn sistema de librería tiene las entidades: Libro, Autor, Editorial, Cliente y Pedido. Las relaciones son: un Autor escribe muchos Libros, una Editorial publica muchos Libros, un Cliente realiza muchos Pedidos, y un Pedido contiene muchos Libros.",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q2",
+            "question": "¿Qué es una entidad en el modelo ER?",
+            "options": [
+              { "id": "a", "text": "Un objeto o concepto del mundo real con existencia independiente", "correct": true },
+              { "id": "b", "text": "Una columna de una tabla", "correct": false },
+              { "id": "c", "text": "Un tipo de dato SQL", "correct": false },
+              { "id": "d", "text": "Una consulta de base de datos", "correct": false }
+            ],
+            "explanation": "Una entidad representa un objeto o concepto del mundo real que tiene existencia independiente y se desea modelar en la base de datos."
+          },
+          {
+            "type": "quiz",
+            "id": "q2b",
+            "question": "¿Qué representa una relación 1:N en el modelo ER?",
+            "options": [
+              { "id": "a", "text": "Una instancia se relaciona con muchas instancias de otra entidad", "correct": true },
+              { "id": "b", "text": "Muchas instancias se relacionan con muchas instancias", "correct": false },
+              { "id": "c", "text": "Una instancia se relaciona con una única instancia", "correct": false },
+              { "id": "d", "text": "No hay relación entre entidades", "correct": false }
+            ],
+            "explanation": "En una relación 1:N (uno a muchos), una instancia de una entidad puede estar asociada con muchas instancias de otra entidad, pero cada una de esas instancias solo está asociada con una de la primera entidad."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-3",
+      "title": "Normalización de Bases de Datos",
+      "type": "teorico-quiz",
+      "order": 3,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Normalización de Bases de Datos\n\nLa **normalización** es el proceso de organizar los datos en una base de datos relacional para reducir la redundancia y mejorar la integridad de los datos.\n\n## Formas Normales\n\n### Primera Forma Normal (1NF)\nUna tabla está en 1NF si:\n- Todos los valores son atómicos (no divisible)\n- No hay grupos repetitivos\n- Cada fila es única\n\n### Segunda Forma Normal (2NF)\nUna tabla está en 2NF si:\n- Está en 1NF\n- Todos los atributos no clave dependen completamente de la clave primaria (no hay dependencias parciales)\n\n### Tercera Forma Normal (3NF)\nUna tabla está en 3NF si:\n- Está en 2NF\n- No hay dependencias transitivas (atributos no clave que dependen de otros atributos no clave)\n\n## Beneficios de la normalización\n\n- Elimina la redundancia de datos\n- Reduce anomalías de inserción, actualización y eliminación\n- Mejora la integridad de los datos\n- Facilita el mantenimiento de la base de datos\n\n## Desventajas\n\n- Puede requerir más joins en las consultas\n- Puede afectar el rendimiento en lecturas masivas\n\n---\n\n## Ejemplo de desnormalización vs normalización\n\n**Sin normalizar (una sola tabla):**\n| cliente | producto | precio | ciudad_cliente |\n|---------|----------|--------|----------------|\n| Juan | Laptop | 800 | Madrid |\n| Juan | Mouse | 25 | Madrid |\n| Ana | Teclado | 45 | Barcelona |\n\n**Normalizado (dos tablas):**\nClientes: | id | nombre | ciudad |\n|---------|--------|---------|\n| 1 | Juan | Madrid |\n| 2 | Ana | Barcelona |\n\nProductos: | id | nombre | precio | id_cliente |\n|---------|----------|--------|------------|\n| 1 | Laptop | 800 | 1 |\n| 2 | Mouse | 25 | 1 |\n| 3 | Teclado | 45 | 2 |",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q3",
+            "question": "¿Cuál es el objetivo principal de la normalización de bases de datos?",
+            "options": [
+              { "id": "a", "text": "Reducir la redundancia y mejorar la integridad de los datos", "correct": true },
+              { "id": "b", "text": "Aumentar el tamaño de la base de datos", "correct": false },
+              { "id": "c", "text": "Eliminar todas las tablas", "correct": false },
+              { "id": "d", "text": "Hacer las consultas más lentas", "correct": false }
+            ],
+            "explanation": "La normalización busca eliminar la redundancia de datos y mejorar la integridad organizando los datos de forma eficiente."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-4",
+      "title": "Examen Parcial 1 - Fundamentos SQL",
+      "type": "teorico-quiz",
+      "order": 4,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Examen Parcial 1 - Fundamentos SQL\n\nEste examen evalúa los conocimientos adquiridos en las unidades 1 a 3:\n\n1. Introducción a Bases de Datos\n2. Modelo Entidad-Relación (ER)\n3. Normalización de Bases de Datos\n\n## Instrucciones\n\n- Responde todas las preguntas\n- Cada respuesta correcta suma puntos\n- Necesitas un 70% para aprobar\n- Puedes repetir el examen si no apruebas\n\n## Temas evaluados\n\n- Conceptos básicos de bases de datos\n- Modelo Entidad-Relación y sus componentes\n- Formas normales (1NF, 2NF, 3NF)\n- Ventajas y desventajas de la normalización",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "pe1-q1",
+            "question": "¿Qué forma normal elimina las dependencias transitivas?",
+            "options": [
+              { "id": "a", "text": "1NF", "correct": false },
+              { "id": "b", "text": "2NF", "correct": false },
+              { "id": "c", "text": "3NF", "correct": true },
+              { "id": "d", "text": "4NF", "correct": false }
+            ],
+            "explanation": "La Tercera Forma Normal (3NF) elimina las dependencias transitivas, donde un atributo no clave depende de otro atributo no clave."
+          },
+          {
+            "type": "quiz",
+            "id": "pe1-q2",
+            "question": "¿Cuál es el propósito de una clave primaria?",
+            "options": [
+              { "id": "a", "text": "Identificar de forma única cada fila en una tabla", "correct": true },
+              { "id": "b", "text": "Almacenar contraseñas", "correct": false },
+              { "id": "c", "text": "Indexar texto", "correct": false },
+              { "id": "d", "text": "Crear respaldos", "correct": false }
+            ],
+            "explanation": "La clave primaria identifica de forma única cada registro en una tabla y no puede contener valores nulos."
+          },
+          {
+            "type": "quiz",
+            "id": "pe1-q3",
+            "question": "¿Qué es una clave foránea?",
+            "options": [
+              { "id": "a", "text": "Una columna que referencia la clave primaria de otra tabla", "correct": true },
+              { "id": "b", "text": "Una columna sin datos", "correct": false },
+              { "id": "c", "text": "Una clave de cifrado", "correct": false },
+              { "id": "d", "text": "Un tipo de índice", "correct": false }
+            ],
+            "explanation": "Una clave foránea es una columna o conjunto de columnas en una tabla que hace referencia a la clave primaria de otra tabla, estableciendo una relación entre ambas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-5",
+      "title": "JOINs y UNION en SQL",
+      "type": "teorico-quiz",
+      "order": 5,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# JOINs y UNION en SQL\n\nLos **JOINs** permiten combinar filas de dos o más tablas basándose en una columna relacionada entre ellas.\n\n## Tipos de JOIN\n\n### INNER JOIN\nDevuelve filas que tengan coincidencia en ambas tablas.\n\n```sql\nSELECT clientes.nombre, pedidos.fecha\nFROM clientes\nINNER JOIN pedidos ON clientes.id = pedidos.cliente_id;\n```\n\n### LEFT JOIN\nDevuelve todas las filas de la tabla izquierda y las coincidencias de la tabla derecha. Si no hay coincidencia, el resultado es NULL del lado derecho.\n\n### RIGHT JOIN\nDevuelve todas las filas de la tabla derecha y las coincidencias de la tabla izquierda.\n\n### FULL OUTER JOIN\nDevuelve todas las filas cuando hay coincidencia en una de las dos tablas.\n\n## UNION\n\n**UNION** combina el resultado de dos o más consultas SELECT. Elimina duplicados automáticamente.\n\n**UNION ALL** combina los resultados incluyendo duplicados.\n\nRequisitos:\n- Mismo número de columnas\n- Mismo orden de columnas\n- Tipos de datos compatibles\n\n---\n\n## Ejemplo práctico\n\n```sql\n-- Clientes que han hecho pedidos\nSELECT c.nombre, p.fecha, p.total\nFROM clientes c\nINNER JOIN pedidos p ON c.id = p.cliente_id;\n\n-- Clientes con o sin pedidos\nSELECT c.nombre, p.fecha\nFROM clientes c\nLEFT JOIN pedidos p ON c.id = p.cliente_id;\n```",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q5",
+            "question": "¿Qué devuelve un LEFT JOIN?",
+            "options": [
+              { "id": "a", "text": "Solo filas con coincidencia en ambas tablas", "correct": false },
+              { "id": "b", "text": "Todas las filas de la tabla izquierda y coincidencias de la derecha", "correct": true },
+              { "id": "c", "text": "Solo filas de la tabla derecha", "correct": false },
+              { "id": "d", "text": "Ninguna fila", "correct": false }
+            ],
+            "explanation": "LEFT JOIN devuelve todas las filas de la tabla izquierda (izquierda del JOIN) y las filas coincidentes de la tabla derecha. Si no hay coincidencia, los campos de la tabla derecha serán NULL."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-6",
+      "title": "Subconsultas en SQL",
+      "type": "teorico-quiz",
+      "order": 6,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Subconsultas en SQL\n\nUna **subconsulta** es una consulta anidada dentro de otra consulta principal. Las subconsultas pueden aparecer en diferentes partes de una sentencia SQL.\n\n## Tipos de subconsultas\n\n### Subconsultas en el WHERE\n\n```sql\nSELECT nombre\nFROM empleados\nWHERE salario > (SELECT AVG(salario) FROM empleados);\n```\n\nEsta consulta devuelve los empleados cuyo salario es mayor al salario promedio.\n\n### Subconsultas en el FROM\n\n```sql\nSELECT departamento, promedio_salario\nFROM (\n  SELECT departamento, AVG(salario) as promedio_salario\n  FROM empleados\n  GROUP BY departamento\n) as depto_promedio\nWHERE promedio_salario > 50000;\n```\n\n### Subconsultas con EXISTS\n\n```sql\nSELECT nombre\nFROM clientes c\nWHERE EXISTS (\n  SELECT 1 FROM pedidos p WHERE p.cliente_id = c.id\n);\n```\n\nDevuelve los clientes que tienen al menos un pedido.\n\n## Diferencia entre IN y EXISTS\n\n- **IN:** Comprueba si un valor está en una lista devuelta por una subconsulta\n- **EXISTS:** Comprueba si la subconsulta devuelve al menos una fila (más eficiente para tablas grandes)",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q6",
+            "question": "¿Cuál es la principal ventaja de EXISTS sobre IN en subconsultas?",
+            "options": [
+              { "id": "a", "text": "EXISTS es más eficiente para tablas grandes porque se detiene al encontrar la primera coincidencia", "correct": true },
+              { "id": "b", "text": "EXISTS solo funciona con números", "correct": false },
+              { "id": "c", "text": "EXISTS no requiere subconsulta", "correct": false },
+              { "id": "d", "text": "EXISTS es más lento", "correct": false }
+            ],
+            "explanation": "EXISTS detiene la búsqueda tan pronto como encuentra la primera fila que cumple la condición, lo que lo hace más eficiente que IN para tablas grandes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-7",
+      "title": "Funciones de Agregación, Strings y Fechas",
+      "type": "teorico-quiz",
+      "order": 7,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Funciones de Agregación, Strings y Fechas\n\nMySQL proporciona funciones integradas para realizar operaciones comunes sobre los datos.\n\n## Funciones de Agregación\n\n| Función | Descripción |\n|---------|-------------|\n| COUNT() | Cuenta el número de filas |\n| SUM() | Suma los valores de una columna |\n| AVG() | Calcula el promedio |\n| MIN() | Devuelve el valor mínimo |\n| MAX() | Devuelve el valor máximo |\n\n**Ejemplo:**\n```sql\nSELECT departamento, COUNT(*), AVG(salario)\nFROM empleados\nGROUP BY departamento;\n```\n\n## Funciones de Cadenas (Strings)\n\n| Función | Descripción |\n|---------|-------------|\n| UPPER() | Convierte a mayúsculas |\n| LOWER() | Convierte a minúsculas |\n| TRIM() | Elimina espacios en blanco |\n| SUBSTRING() | Extrae una parte de una cadena |\n| CONCAT() | Concatena cadenas |\n\n**Ejemplo:**\n```sql\nSELECT UPPER(nombre), LOWER(apellido)\nFROM empleados;\n```\n\n## Funciones de Fecha y Hora\n\n| Función | Descripción |\n|---------|-------------|\n| NOW() | Fecha y hora actual |\n| CURDATE() | Fecha actual |\n| CURTIME() | Hora actual |\n| DATEDIFF() | Diferencia entre dos fechas |\n| DATE_ADD() | Suma días a una fecha |\n\n**Ejemplo:**\n```sql\nSELECT nombre, fecha_contratacion\nFROM empleados\nWHERE fecha_contratacion > DATE_SUB(CURDATE(), INTERVAL 1 YEAR);\n```\n\nEsta consulta devuelve los empleados contratados en el último año.",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q7",
+            "question": "¿Qué función SQL se usa para calcular el promedio de una columna?",
+            "options": [
+              { "id": "a", "text": "AVG()", "correct": true },
+              { "id": "b", "text": "SUM()", "correct": false },
+              { "id": "c", "text": "COUNT()", "correct": false },
+              { "id": "d", "text": "MAX()", "correct": false }
+            ],
+            "explanation": "AVG() calcula el valor promedio de una columna numérica."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-8",
+      "title": "Examen Parcial 2 - Transacciones y Concurrencia",
+      "type": "teorico-quiz",
+      "order": 8,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Examen Parcial 2 - Transacciones y Concurrencia\n\nEste examen evalúa los conocimientos adquiridos en las unidades 5 a 7:\n\n4. JOINs y UNION en SQL\n5. Subconsultas en SQL\n6. Funciones de Agregación, Strings y Fechas\n\n## Instrucciones\n\n- Responde todas las preguntas\n- Cada respuesta correcta suma puntos\n- Necesitas un 70% para aprobar\n- Puedes repetir el examen si no apruebas",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "pe2-q1",
+            "question": "¿Qué hace una transacción en SQL?",
+            "options": [
+              { "id": "a", "text": "Agrupa múltiples operaciones en una unidad atómica que se confirma o revierte completamente", "correct": true },
+              { "id": "b", "text": "Elimina todas las tablas", "correct": false },
+              { "id": "c", "text": "Crea índices automáticamente", "correct": false },
+              { "id": "d", "text": "Hace backup de la base de datos", "correct": false }
+            ],
+            "explanation": "Una transacción agrupa múltiples operaciones SQL en una unidad atómica: todas se confirman (COMMIT) o ninguna se aplica (ROLLBACK)."
+          },
+          {
+            "type": "quiz",
+            "id": "pe2-q2",
+            "question": "¿Qué comando deshace los cambios de una transacción?",
+            "options": [
+              { "id": "a", "text": "ROLLBACK", "correct": true },
+              { "id": "b", "text": "COMMIT", "correct": false },
+              { "id": "c", "text": "SAVEPOINT", "correct": false },
+              { "id": "d", "text": "DELETE", "correct": false }
+            ],
+            "explanation": "ROLLBACK deshace todos los cambios realizados en la transacción actual y restaura la base de datos al estado anterior al inicio de la transacción."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-9",
+      "title": "Administración de Usuarios y Permisos",
+      "type": "teorico-quiz",
+      "order": 9,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Administración de Usuarios y Permisos\n\nLa administración de usuarios y permisos es fundamental para mantener la seguridad de una base de datos.\n\n## Creación de usuarios\n\n```sql\nCREATE USER 'usuario_app'@'localhost' IDENTIFIED BY 'contraseña_segura';\n```\n\n## Concesión de permisos\n\n```sql\n-- Conceder todos los privilegios sobre una base de datos específica\nGRANT ALL PRIVILEGES ON nombre_basedatos.* TO 'usuario_app'@'localhost';\n\n-- Conceder solo permisos de lectura\nGRANT SELECT ON nombre_basedatos.* TO 'usuario_app'@'localhost';\n\n-- Conceder permisos de lectura y escritura\nGRANT SELECT, INSERT, UPDATE, DELETE ON nombre_basedatos.* TO 'usuario_app'@'localhost';\n```\n\n## Revocar permisos\n\n```sql\nREVOKE ALL PRIVILEGES ON nombre_basedatos.* FROM 'usuario_app'@'localhost';\n```\n\n## Verificar permisos\n\n```sql\nSHOW GRANTS FOR 'usuario_app'@'localhost';\n```\n\n## Principio de mínimo privilegio\n\nEl **principio de mínimo privilegio** establece que cada usuario y aplicación debe tener solo los permisos mínimos necesarios para realizar sus tareas, reduciendo el riesgo de acceso no autorizado o cambios accidentales.\n\n---\n\n## Buenas prácticas de seguridad\n\n- Nunca usar el usuario root en aplicaciones\n- Usar contraseñas seguras\n- Conceder solo los permisos necesarios\n- Revisar periódicamente los permisos otorgados\n- Usar conexiones cifradas (SSL/TLS)",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q9",
+            "question": "¿Qué es el principio de mínimo privilegio?",
+            "options": [
+              { "id": "a", "text": "Conceder solo los permisos mínimos necesarios para realizar las tareas", "correct": true },
+              { "id": "b", "text": "Conceder todos los permisos a todos los usuarios", "correct": false },
+              { "id": "c", "text": "No conceder ningún permiso", "correct": false },
+              { "id": "d", "text": "Conceder permisos solo al administrador", "correct": false }
+            ],
+            "explanation": "El principio de mínimo privilegio establece que cada usuario o aplicación debe tener solo los permisos estrictamente necesarios para realizar sus funciones, reduciendo el riesgo de seguridad."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-10",
+      "title": "Examen Final - Seguridad y Backup",
+      "type": "teorico-quiz",
+      "order": 10,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Examen Final - Bases de Datos 1 - MySQL\n\nEste examen evalúa todos los conocimientos del curso:\n\n1. Introducción a Bases de Datos\n2. Modelo Entidad-Relación (ER)\n3. Normalización de Bases de Datos\n4. JOINs y UNION en SQL\n5. Subconsultas en SQL\n6. Funciones de Agregación, Strings y Fechas\n7. Administración de Usuarios y Permisos\n\n## Instrucciones\n\n- Responde todas las preguntas\n- Necesitas un 70% para aprobar y completar el curso\n- El examen es acumulativo y cubre todo el contenido",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "ef-q1",
+            "question": "¿Cuál es la forma normal que elimina dependencias transitivas?",
+            "options": [
+              { "id": "a", "text": "1NF", "correct": false },
+              { "id": "b", "text": "2NF", "correct": false },
+              { "id": "c", "text": "3NF", "correct": true },
+              { "id": "d", "text": "BCNF", "correct": false }
+            ],
+            "explanation": "La 3NF elimina las dependencias transitivas donde un atributo no clave depende de otro atributo no clave."
+          },
+          {
+            "type": "quiz",
+            "id": "ef-q2",
+            "question": "¿Qué comando SQL se usa para deshacer una transacción?",
+            "options": [
+              { "id": "a", "text": "ROLLBACK", "correct": true },
+              { "id": "b", "text": "COMMIT", "correct": false },
+              { "id": "c", "text": "SAVEPOINT", "correct": false },
+              { "id": "d", "text": "DELETE", "correct": false }
+            ],
+            "explanation": "ROLLBACK deshace todos los cambios de la transacción actual."
+          },
+          {
+            "type": "quiz",
+            "id": "ef-q3",
+            "question": "¿Qué es una clave foránea?",
+            "options": [
+              { "id": "a", "text": "Una columna que referencia la clave primaria de otra tabla", "correct": true },
+              { "id": "b", "text": "Una columna con valores nulos", "correct": false },
+              { "id": "c", "text": "Una clave de cifrado", "correct": false },
+              { "id": "d", "text": "Un índice de texto", "correct": false }
+            ],
+            "explanation": "Una clave foránea establece una relación entre dos tablas al referenciar la clave primaria de otra tabla."
+          }
+        ]
+      }
+    }
+  ],
+  "exams": {
+    "partial": [
+      {
+        "id": "partial-1",
+        "title": "Examen Parcial 1 - Fundamentos SQL",
+        "unitsCovered": ["unit-1", "unit-2", "unit-3"],
+        "questions": [
+          {
+            "type": "quiz",
+            "id": "pe1-q1",
+            "question": "¿Qué forma normal elimina las dependencias transitivas?",
+            "options": [
+              { "id": "a", "text": "1NF", "correct": false },
+              { "id": "b", "text": "2NF", "correct": false },
+              { "id": "c", "text": "3NF", "correct": true },
+              { "id": "d", "text": "4NF", "correct": false }
+            ]
+          },
+          {
+            "type": "quiz",
+            "id": "pe1-q2",
+            "question": "¿Cuál es el propósito de una clave primaria?",
+            "options": [
+              { "id": "a", "text": "Identificar de forma única cada fila en una tabla", "correct": true },
+              { "id": "b", "text": "Almacenar contraseñas", "correct": false },
+              { "id": "c", "text": "Indexar texto", "correct": false },
+              { "id": "d", "text": "Crear respaldos", "correct": false }
+            ]
+          }
+        ],
+        "passingScore": 70
+      },
+      {
+        "id": "partial-2",
+        "title": "Examen Parcial 2 - Transacciones y Concurrencia",
+        "unitsCovered": ["unit-4", "unit-5", "unit-6", "unit-7"],
+        "questions": [
+          {
+            "type": "quiz",
+            "id": "pe2-q1",
+            "question": "¿Qué hace una transacción en SQL?",
+            "options": [
+              { "id": "a", "text": "Agrupa múltiples operaciones en una unidad atómica", "correct": true },
+              { "id": "b", "text": "Elimina todas las tablas", "correct": false },
+              { "id": "c", "text": "Crea índices automáticamente", "correct": false },
+              { "id": "d", "text": "Hace backup de la base de datos", "correct": false }
+            ]
+          }
+        ],
+        "passingScore": 70
+      }
+    ],
+    "final": {
+      "title": "Examen Final - Bases de Datos 1 - MySQL",
+      "questions": [
+        {
+          "type": "quiz",
+          "id": "ef-q1",
+          "question": "¿Cuál es la forma normal que elimina dependencias transitivas?",
+          "options": [
+            { "id": "a", "text": "1NF", "correct": false },
+            { "id": "b", "text": "2NF", "correct": false },
+            { "id": "c", "text": "3NF", "correct": true },
+            { "id": "d", "text": "BCNF", "correct": false }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "ef-q2",
+          "question": "¿Qué comando SQL se usa para deshacer una transacción?",
+          "options": [
+            { "id": "a", "text": "ROLLBACK", "correct": true },
+            { "id": "b", "text": "COMMIT", "correct": false },
+            { "id": "c", "text": "SAVEPOINT", "correct": false },
+            { "id": "d", "text": "DELETE", "correct": false }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "ef-q3",
+          "question": "¿Qué es una clave foránea?",
+          "options": [
+            { "id": "a", "text": "Una columna que referencia la clave primaria de otra tabla", "correct": true },
+            { "id": "b", "text": "Una columna con valores nulos", "correct": false },
+            { "id": "c", "text": "Una clave de cifrado", "correct": false },
+            { "id": "d", "text": "Un índice de texto", "correct": false }
+          ]
+        }
+      ],
+      "passingScore": 70
+    }
+  }
+}

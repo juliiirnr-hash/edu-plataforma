@@ -1,0 +1,42 @@
+{
+  "id": "bd2-postgres-nosql",
+  "title": "Bases de Datos 2 - PostgreSQL + NoSQL",
+  "description": "Bases de datos avanzadas con PostgreSQL y NoSQL",
+  "language": "es",
+  "difficulty": "intermediate",
+  "estimatedHours": 50,
+  "author": "Equipo Educativo",
+  "units": [
+    {
+      "id": "unit-1",
+      "title": "PostgreSQL Avanzado",
+      "type": "laboratorio",
+      "order": 1,
+      "content": {
+        "type": "laboratorio",
+        "markdown": "# PostgreSQL Avanzado\n\nPostgreSQL es un sistema de bases de datos relacional avanzado.",
+        "dataset": {
+          "schema": "CREATE TABLE users (id INT, name VARCHAR(100));",
+          "data": "INSERT INTO users VALUES (1, 'Juan');"
+        },
+        "testSuite": [
+          {
+            "id": "test-1",
+            "description": "Seleccionar todos los usuarios",
+            "query": "SELECT * FROM users",
+            "expected": [
+              { "id": 1, "name": "Juan" }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "exams": {
+    "partial": [],
+    "final": {
+      "questions": [],
+      "passingScore": 70
+    }
+  }
+}

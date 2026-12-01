@@ -1,0 +1,359 @@
+{
+  "version": 4,
+  "step": "done",
+  "owner": "active-orchestrator",
+  "agents": {
+    "created_by": "agent-instruction",
+    "files": ["AGENTS.md", "CLAUDE.md"],
+    "reglas_applied": [
+      "TypeScript strict mode",
+      "PascalCase en componentes",
+      "Prohibir 'any'",
+      "Naming de hooks (use...)",
+      "Validación Zod obligatoria",
+      "localStorage con try/catch",
+      "Path aliases (@/)",
+      "Estructura de componentes",
+      "Tailwind CSS",
+      "No inline styles"
+    ]
+  },
+  "kb": {
+    "created_by": "kb-creator",
+    "source": "interactive",
+    "discovery": {
+      "system_type": "plataforma-educativa-web",
+      "domain": "educacion-tecnica-bases-de-datos",
+      "scale": "small-to-medium",
+      "stack": ["Vite", "React", "TypeScript", "Express", "PostgreSQL", "Monaco Editor", "Zod"],
+      "needs_infra": true,
+      "problem": "freeCodeCamp tiene modelo 'código primero' que NO escala para materias teóricas complejas como bases de datos. Necesitamos plataforma híbrida: teoría profunda + práctica + exámenes integradores."
+    },
+    "files": [
+      "knowledge-base/01_vision_y_objetivos.md",
+      "knowledge-base/02_descripcion_general.md",
+      "knowledge-base/03_actores_y_roles.md",
+      "knowledge-base/04_modelo_de_datos.md",
+      "knowledge-base/05_reglas_de_negocio.md",
+      "knowledge-base/06_funcionalidades.md",
+      "knowledge-base/07_flujos_principales.md",
+      "knowledge-base/08_arquitectura_propuesta.md",
+      "knowledge-base/09_decisiones_y_supuestos.md",
+      "knowledge-base/10_preguntas_abiertas.md",
+      "knowledge-base/README.md"
+    ]
+  },
+  "discovery": {
+    "created_by": "discovery-research",
+    "sources": ["https://www.freecodecamp.org"],
+    "competitors": [
+      {
+        "name": "freeCodeCamp",
+        "notes_file": "discovery/discovery.md"
+      }
+    ],
+    "problema": "Barrera de entrada a educación técnica (acceso gratuito, práctica vs teoría, certificación, linealidad). Limitación: modelo 'código primero' NO escala para materias teóricas complejas como bases de datos.",
+    "usuarios": ["Principiantes absolutos", "Cambio de carrera", "Autodidactas", "Estudiantes de bajos recursos"],
+    "casos_de_uso": ["Aprender fundamentos", "Practicar desafíos atómicos", "Construir proyectos", "Obtener certificaciones", "Avanzar linealmente"],
+    "funcionalidades_necesarias": [
+      "Layout de 3 columnas (sidebar | teoría | editor)",
+      "Modo oscuro limpio",
+      "Navegación lineal con progreso bloqueado",
+      "Unidades teóricas (explicación profunda + quizzes)",
+      "Laboratorios de práctica (test suite + Monaco Editor)",
+      "Exámenes parciales (cada 4 unidades)",
+      "Examen final acumulativo",
+      "Persistencia en localStorage",
+      "Contenido modular en JSON",
+      "Tipado estricto con TypeScript + Zod",
+      "Upload de material (PDF, DOCX, TXT)",
+      "Generación de cursos por IA (teoría + quizzes + laboratorios + exámenes)",
+      "Enriquecimiento automático de contenido incompleto",
+      "Validación humana de cursos generados"
+    ],
+    "funcionalidades_opcionales": [
+      "Sistema de certificaciones (PDF)",
+      "Comunidad/foro",
+      "Analytics de progreso",
+      "Modo offline (PWA)",
+      "Integración con LMS",
+      "Multi-idioma"
+    ],
+    "reglas_de_negocio": [
+      "Acceso gratuito",
+      "Linealidad del progreso",
+      "Certificación por bloques",
+      "Exámenes parciales obligatorios (cada 4 unidades)",
+      "Teoría profunda (no solo snippets breves)",
+      "Distinción explícita entre teorico-quiz y laboratorio",
+      "Persistencia local en localStorage"
+    ],
+    "integraciones": ["Monaco Editor", "Test Suite", "localStorage", "Zod", "TypeScript"],
+    "restricciones": [
+      "Sin backend en MVP (client-side)",
+      "Contenido pre-cargado en JSON",
+      "Exámenes estáticos (no generados por IA)",
+      "Persistencia local (pérdida si se borra localStorage)",
+      "Escalabilidad de contenido (edit JSON, no CMS)"
+    ],
+    "riesgos": [
+      "Desequilibrio teoría/práctica (mitigación: ejemplos prácticos)",
+      "Dificultad de exámenes (mitigación: feedback detallado)",
+      "Lenguaje técnico excesivo (mitigación: ejemplos análogos)",
+      "Validación de JSON (mitigación: Zod)",
+      "Pérdida de progreso (mitigación: advertir usuario)",
+      "Test Suite frágil (mitigación: tolerancia en validación)",
+      "Contenido incompleto (mitigación: investigación adicional)",
+      "Ambición UI (mitigación: MVP funcional primero)"
+    ],
+    "preguntas_abiertas": [
+      "¿Cuántas unidades por curso? (8-12?)",
+      "¿Cuántas preguntas por examen? (10-20 parcial, 30-40 final?)",
+      "¿Test suite valida SQL sintácticamente o solo resultados?",
+      "¿Retroalimentación en tiempo real durante examen?",
+      "¿Usuario puede revisar lecciones ya aprobadas?",
+      "¿Cómo manejar reintentos en exámenes parciales?",
+      "¿Sistema de hints/pistas en laboratorios?"
+    ]
+  },
+  "roadmap": {
+    "created_by": "roadmap-generator",
+    "source": "CHANGES.md",
+    "changes": [
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06",
+      "C-07",
+      "C-08",
+      "C-09",
+      "C-10",
+      "C-11",
+      "C-12",
+      "C-13",
+      "C-14",
+      "C-15",
+      "C-16",
+      "C-17",
+      "C-18"
+    ],
+    "phases": [
+      {
+        "id": "foundation",
+        "title": "Foundation & Structure",
+        "description": "Establecer la base del proyecto y layout básico",
+        "tasks": [
+          "Setup del proyecto (frontend + backend)",
+          "Layout de 3 columnas (sidebar | teoría | editor)",
+          "Routing básico",
+          "Modo oscuro y tipografía"
+        ],
+        "estimated_days": "2-3"
+      },
+      {
+        "id": "content-infrastructure",
+        "title": "Content Infrastructure",
+        "description": "Definir esquemas de datos, validación y carga de contenido",
+        "tasks": [
+          "JSON schemas (Course, Unit, Lesson, Exam)",
+          "Course registry (courses.json)",
+          "Content loader con Zod",
+          "Progress schema y localStorage wrapper"
+        ],
+        "estimated_days": "2-3"
+      },
+      {
+        "id": "pedagogical-features",
+        "title": "Core Pedagogical Features",
+        "description": "Implementar componentes para teoría, quizzes y laboratorios",
+        "tasks": [
+          "Theory Panel (Markdown rendering)",
+          "Quiz Component (teorico-quiz)",
+          "Lab Component (laboratorio con Monaco Editor)",
+          "Test Suite Engine",
+          "Progress tracking",
+          "Sidebar navigation"
+        ],
+        "estimated_days": "5-7"
+      },
+      {
+        "id": "evaluation-system",
+        "title": "Evaluation System",
+        "description": "Implementar exámenes parciales, final y bloqueo de progreso",
+        "tasks": [
+          "Partial Exam Component",
+          "Final Exam Component",
+          "Exam Logic Service",
+          "Progress Blocking Logic",
+          "Exam Trigger Logic"
+        ],
+        "estimated_days": "3-4"
+      },
+      {
+        "id": "content-integration",
+        "title": "Real Content Integration",
+        "description": "Procesar archivos de archivos_cursos/ en JSON de cursos",
+        "tasks": [
+          "Analyze course materials (BD1 y BD2)",
+          "Define course structure",
+          "Create content for BD1 (bd1-mysql.json)",
+          "Create content for BD2 (bd2-postgres-nosql.json)",
+          "Content validation"
+        ],
+        "estimated_days": "7-10"
+      },
+      {
+        "id": "backend-foundation",
+        "title": "Backend Foundation",
+        "description": "Preparar backend para Fase 2 (generación de cursos)",
+        "tasks": [
+          "Database schema design",
+          "Prisma setup",
+          "API endpoints (placeholder)",
+          "File upload preparation",
+          "LLM integration preparation"
+        ],
+        "estimated_days": "2-3"
+      },
+      {
+        "id": "polish-testing",
+        "title": "Polish & Testing",
+        "description": "Pulir UI, testing y preparación para producción",
+        "tasks": [
+          "UI polish (transiciones, animaciones)",
+          "Error handling",
+          "Performance optimization",
+          "Testing (unitarios, integración, manual)",
+          "Documentation"
+        ],
+        "estimated_days": "3-4"
+      }
+    ],
+    "total_estimated_days": "24-34",
+    "user_constraints_honored": [
+      "Hybrid lesson model (teorico-quiz + laboratorio)",
+      "Mandatory evaluation milestones (parciales cada 4 unidades + final)",
+      "Real content base (archivos_cursos/)",
+      "Visual interface (3-column layout, dark mode)"
+    ],
+    "pending_decisions": [
+      "Framework de estilos (CSS Modules vs Tailwind)",
+      "State management (Context vs Zustand)",
+      "Backend framework (Express vs FastAPI)",
+      "Validación de SQL (estricta vs flexible)",
+      "Timer en exámenes",
+      "Reintentos de exámenes",
+      "Número de unidades por curso",
+      "Preguntas por examen"
+    ]
+  },
+  "skills": {
+    "installed": [
+      "@monaco-editor/react",
+      "react-markdown",
+      "zod",
+      "@noeg/uselocalstorage",
+      "react-storage-complete",
+      "reltype"
+    ],
+    "failed": [
+      "express-typescript-api-best-practices (GitHub auth failed)",
+      "express-api-generator (GitHub auth failed)",
+      "pgtyped (no valid SKILL.md found)",
+      "zod-validation (marketplace access issue)",
+      "local-storage (marketplace access issue)",
+      "azure-postgres-ts (marketplace access issue)"
+    ],
+    "recommended": [
+      {
+        "name": "@monaco-editor/react",
+        "repo": "npmjs.com/package/@monaco-editor/react",
+        "install_count": "High (popular npm package)",
+        "why_it_matches": "Monaco Editor integration for React - essential for the code editor panel in laboratorios, supports React 19 and TypeScript with zero webpack config needed"
+      },
+      {
+        "name": "react-markdown",
+        "repo": "npmjs.com/package/react-markdown",
+        "install_count": "High (popular npm package)",
+        "why_it_matches": "Markdown rendering component for theory panels - safely renders markdown to React elements with plugin support for GFM, tables, and code syntax highlighting"
+      },
+      {
+        "name": "zod",
+        "repo": "npmjs.com/package/zod",
+        "install_count": "Very High (popular npm package)",
+        "why_it_matches": "TypeScript-first schema validation library - required for validating JSON course content, progress schemas, and API inputs with static type inference"
+      },
+      {
+        "name": "@noeg/uselocalstorage",
+        "repo": "npmjs.com/package/@noeg/uselocalstorage",
+        "install_count": "Medium",
+        "why_it_matches": "React hook for localStorage with TypeScript support and cross-tab sync - perfect for persisting user progress, preferences, and session data"
+      },
+      {
+        "name": "react-storage-complete",
+        "repo": "npmjs.com/package/react-storage-complete",
+        "install_count": "Medium",
+        "why_it_matches": "Complete React hooks for localStorage and sessionStorage with prefix support - provides type-safe storage API similar to useState for progress persistence"
+      },
+      {
+        "name": "express-typescript-api-best-practices",
+        "repo": "github.com/MILLERMARRU/express-typescript-api-best-practices",
+        "install_count": "Skills marketplace",
+        "why_it_matches": "Professional Express.js + TypeScript REST API patterns with SOLID principles, JWT auth, RBAC, Zod validation - ideal for backend foundation phase"
+      },
+      {
+        "name": "express-api-generator",
+        "repo": "skills.rest/skill/express-api-generator",
+        "install_count": "Skills marketplace",
+        "why_it_matches": "Generates Express.js REST APIs with TypeScript, validation, error handling, and MVC structure - scaffolds maintainable backend code for the API foundation"
+      },
+      {
+        "name": "reltype",
+        "repo": "npmjs.com/package/reltype",
+        "install_count": "Growing npm package",
+        "why_it_matches": "Type-first PostgreSQL query builder for TypeScript with automatic camelCase/snake_case conversion - no code generation, just type-safe queries for database layer"
+      },
+      {
+        "name": "pgtyped",
+        "repo": "github.com/nodeadtree/pgtyped",
+        "install_count": "GitHub stars",
+        "why_it_matches": "Type-safe SQL in TypeScript - generates types from PostgreSQL queries automatically, ensures type safety for database operations in backend"
+      },
+      {
+        "name": "zod-validation",
+        "repo": "market.lobehub.com/s/skills/molcajeteai-plugin-zod-validation",
+        "install_count": "6 (LobeHub market)",
+        "why_it_matches": "Zod schema validation patterns skill - provides expert guidance for validating API inputs, environment variables, and data boundaries with type safety"
+      },
+      {
+        "name": "local-storage",
+        "repo": "skills.rest/skill/local-storage",
+        "install_count": "Skills marketplace",
+        "why_it_matches": "Typed localStorage and sessionStorage hooks with JSON serialization and expiration - comprehensive solution for client-side persistence with type safety"
+      },
+      {
+        "name": "azure-postgres-ts",
+        "repo": "github.com/microsoft/skills/tree/main/.github/plugins/azure-sdk-typescript/skills/azure-postgres-ts",
+        "install_count": "Microsoft skills",
+        "why_it_matches": "PostgreSQL connection patterns for TypeScript using node-postgres - covers connection pooling, transactions, and typed queries for database layer"
+      }
+    ],
+    "registry": {
+      "created_by": "skill-registry",
+      "file": ".atl/skill-registry.md",
+      "scanned_at": "2025-01-09",
+      "total_installed": 6,
+      "total_failed": 6,
+      "skills_with_rules": [
+        "@monaco-editor/react",
+        "react-markdown",
+        "zod",
+        "@noeg/uselocalstorage",
+        "react-storage-complete",
+        "reltype"
+      ]
+    }
+  }
+}

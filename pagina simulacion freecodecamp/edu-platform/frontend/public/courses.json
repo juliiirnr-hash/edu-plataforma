@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "courses": [
+    {
+      "id": "bd1-mysql",
+      "file": "/content/bd1-mysql.json",
+      "title": "Bases de Datos 1 - MySQL",
+      "category": "Bases de Datos",
+      "level": "beginner",
+      "publishedAt": "2026-10-08"
+    },
+    {
+      "id": "bd2-postgres-nosql",
+      "file": "/content/bd2-postgres-nosql.json",
+      "title": "Bases de Datos 2 - PostgreSQL + NoSQL",
+      "category": "Bases de Datos",
+      "level": "intermediate",
+      "publishedAt": "2026-10-08"
+    }
+  ]
+}

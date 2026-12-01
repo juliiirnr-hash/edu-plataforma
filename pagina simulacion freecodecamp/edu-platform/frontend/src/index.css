@@ -1,0 +1,20 @@
+@import 'highlight.js/styles/github-dark.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0f172a;
+  --color-text: #f1f5f9;
+  --color-primary: #3b82f6;
+  --color-border: #334155;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+}

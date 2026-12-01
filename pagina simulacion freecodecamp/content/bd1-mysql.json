@@ -1,0 +1,40 @@
+{
+  "id": "bd1-mysql",
+  "title": "Bases de Datos 1 - MySQL",
+  "description": "Introducción a bases de datos relacionales con MySQL",
+  "language": "es",
+  "difficulty": "beginner",
+  "estimatedHours": 40,
+  "author": "Equipo Educativo",
+  "units": [
+    {
+      "id": "unit-1",
+      "title": "Introducción a Bases de Datos",
+      "type": "teorico-quiz",
+      "order": 1,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Introducción a Bases de Datos\n\nUna base de datos es una colección organizada de datos.",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q1",
+            "question": "¿Qué es una base de datos?",
+            "options": [
+              { "id": "a", "text": "Una colección organizada de datos", "correct": true },
+              { "id": "b", "text": "Un archivo de texto", "correct": false }
+            ],
+            "explanation": "Una base de datos es una colección organizada de datos."
+          }
+        ]
+      }
+    }
+  ],
+  "exams": {
+    "partial": [],
+    "final": {
+      "questions": [],
+      "passingScore": 70
+    }
+  }
+}

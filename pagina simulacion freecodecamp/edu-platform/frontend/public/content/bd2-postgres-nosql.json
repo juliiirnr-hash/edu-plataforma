@@ -1,0 +1,423 @@
+{
+  "id": "bd2-postgres-nosql",
+  "title": "Bases de Datos 2 - PostgreSQL + NoSQL",
+  "description": "Bases de datos avanzadas con PostgreSQL y NoSQL. Índices, consultas complejas, transacciones, replicación y bases de datos NoSQL.",
+  "language": "es",
+  "difficulty": "intermediate",
+  "estimatedHours": 50,
+  "author": "Equipo Educativo",
+  "units": [
+    {
+      "id": "unit-1",
+      "title": "PostgreSQL Avanzado",
+      "type": "laboratorio",
+      "order": 1,
+      "content": {
+        "type": "laboratorio",
+        "markdown": "# PostgreSQL Avanzado\n\nPostgreSQL es un sistema de gestión de bases de datos relacional objeto-relacional de código abierto, conocido por su robustez, extensibilidad y cumplimiento de estándares SQL.\n\n## Características principales\n\n- **ACID:** Cumple completamente con las propiedades de Atomicidad, Consistencia, Aislamiento y Durabilidad.\n- **Extensible:** Soporta tipos de datos personalizados, operadores y funciones.\n- **JSONB:** Almacenamiento y consulta eficiente de documentos JSON.\n- **Concurrencia:** Utiliza MVCC (Multiversion Concurrency Control) para acceso concurrente sin bloqueos de lectura.\n\n## Tipos de datos avanzados\n\nPostgreSQL soporta tipos de datos avanzados como:\n- `JSONB` para documentos JSON no estructurados\n- `ARRAY` para arreglos de valores\n- `HSTORE` para pares clave-valor\n- `RANGE` para rangos de valores\n- `UUID` para identificadores únicos universales\n\n---\n\n## Laboratorio: Crear y consultar una tabla\n\nEn este laboratorio crearás una tabla de usuarios y realizarás consultas básicas.",
+        "dataset": {
+          "schema": "CREATE TABLE usuarios (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  nombre VARCHAR(100) NOT NULL,\n  email VARCHAR(255) UNIQUE NOT NULL,\n  fecha_creacion TEXT DEFAULT CURRENT_TIMESTAMP\n);",
+          "data": "INSERT INTO usuarios (nombre, email, fecha_creacion) VALUES\n('Juan Pérez', 'juan@email.com', NULL),\n('María García', 'maria@email.com', NULL),\n('Carlos López', 'carlos@email.com', NULL);"
+        },
+        "testSuite": [
+          {
+            "id": "test-1",
+            "description": "Seleccionar todos los usuarios",
+            "query": "SELECT * FROM usuarios;",
+            "expected": [
+              { "id": 1, "nombre": "Juan Pérez", "email": "juan@email.com", "fecha_creacion": null },
+              { "id": 2, "nombre": "María García", "email": "maria@email.com", "fecha_creacion": null },
+              { "id": 3, "nombre": "Carlos López", "email": "carlos@email.com", "fecha_creacion": null }
+            ]
+          },
+          {
+            "id": "test-2",
+            "description": "Contar total de usuarios",
+            "query": "SELECT COUNT(*) as total FROM usuarios;",
+            "expected": [
+              { "total": 3 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-2",
+      "title": "NoSQL y Documentos JSON",
+      "type": "teorico-quiz",
+      "order": 2,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# NoSQL y Documentos JSON\n\nLas bases de datos **NoSQL** (Not Only SQL) son sistemas de gestión de datos que no utilizan el modelo relacional tradicional con tablas y filas.\n\n## Tipos de bases de datos NoSQL\n\n### Documentos\nAlmacenan datos en documentos tipo JSON. Ejemplos: MongoDB, CouchDB.\n\n### Clave-valor\nAlmacenan pares clave-valor. Ejemplos: Redis, DynamoDB.\n\n### Columnas familiares\nAlmacenan datos en columnas agrupadas. Ejemplos: Apache Cassandra, HBase.\n\n### Grafos\nAlmacenan datos en nodos y relaciones. Ejemplos: Neo4j.\n\n## JSONB en PostgreSQL\n\nPostgreSQL incluye el tipo de dato **JSONB** que permite almacenar y consultar documentos JSON de forma eficiente, con soporte para indexación.\n\n```sql\nCREATE TABLE productos (\n  id SERIAL PRIMARY KEY,\n  nombre VARCHAR(100),\n  atributos JSONB\n);\n\nINSERT INTO productos (nombre, atributos) VALUES\n('Laptop', '{\"marca\": \"Dell\", \"ram\": \"16GB\", \"ssd\": \"512GB\"}'),\n('Mouse', '{\"marca\": \"Logitech\", \"conectividad\": \"inalámbrica\"}');\n\n-- Consultar atributo JSONB\nSELECT nombre, atributos->>'marca' AS marca\nFROM productos;\n```\n\n## Cuándo usar NoSQL vs SQL\n\n| Característica | SQL | NoSQL |\n|----------------|-----|-------|\n| Esquema | Fijo | Flexible |\n| Escalabilidad | Vertical | Horizontal |\n| Transacciones | ACID fuerte | Eventual consistencia |\n| Datos | Estructurados | No estructurados |\n\n---\n\n## ¿Cuándo usar cada uno?\n\nUsa SQL cuando:\n- Los datos son estructurados y relacionales\n- Necesitas transacciones ACID estrictas\n- Las consultas son complejas con JOINs\n\nUsa NoSQL cuando:\n- Los datos son no estructurados o semi-estructurados\n- Necesitas escalabilidad horizontal masiva\n- Los datos cambian frecuentemente su estructura",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q2",
+            "question": "¿Qué tipo de dato en PostgreSQL permite almacenar y consultar documentos JSON de forma eficiente?",
+            "options": [
+              { "id": "a", "text": "JSONB", "correct": true },
+              { "id": "b", "text": "TEXT", "correct": false },
+              { "id": "c", "text": "INTEGER", "correct": false },
+              { "id": "d", "text": "BOOLEAN", "correct": false }
+            ],
+            "explanation": "JSONB es un tipo de dato en PostgreSQL que almacena documentos JSON en formato binario descompuesto, permitiendo consulta y indexación eficiente."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-3",
+      "title": "Índices y Optimización en PostgreSQL",
+      "type": "laboratorio",
+      "order": 3,
+      "content": {
+        "type": "laboratorio",
+        "markdown": "# Índices y Optimización en PostgreSQL\n\nLos **índices** son estructuras de datos que mejoran la velocidad de las operaciones de recuperación en una tabla, a costa de un espacio adicional y escrituras más lentas.\n\n## Tipos de índices en PostgreSQL\n\n- **B-tree:** Índice por defecto, adecuado para igualdad y rangos.\n- **Hash:** Útil para búsquedas de igualdad exacta.\n- **GiST:** Índice generalizado para tipos de datos complejos (geométricos, texto completo).\n- **GIN:** Índice invertido generalizado, ideal para arrays y JSONB.\n- **BRIN:** Índice de rango en bloque, ideal para tablas muy grandes ordenadas naturalmente.\n\n## Crear un índice\n\n```sql\nCREATE INDEX idx_usuarios_email ON usuarios(email);\nCREATE INDEX idx_productos_marca ON productos(atributos->>'marca');\n```\n\n## Analizar rendimiento\n\n```sql\nEXPLAIN ANALYZE SELECT * FROM usuarios WHERE email = 'juan@email.com';\n```\n\n---\n\n## Laboratorio\n\nEn este laboratorio crearás índices en una tabla y analizarás el plan de ejecución de consultas con y sin índices.",
+        "dataset": {
+          "schema": "CREATE TABLE productos (\n  id SERIAL PRIMARY KEY,\n  nombre VARCHAR(100),\n  categoria VARCHAR(50),\n  precio DECIMAL(10,2),\n  stock INTEGER\n);\n\nINSERT INTO productos (nombre, categoria, precio, stock) VALUES\n('Laptop Dell', 'Electrónica', 800.00, 10),\n('Mouse Logitech', 'Electrónica', 25.00, 50),\n('Teclado Mecánico', 'Electrónica', 45.00, 30),\n('Monitor 27 pulgadas', 'Electrónica', 250.00, 15),\n('Silla Ergonómica', 'Muebles', 150.00, 20),\n('Escritorio', 'Muebles', 300.00, 10);",
+          "data": "INSERT INTO productos (nombre, categoria, precio, stock) VALUES\n('Laptop Dell', 'Electrónica', 800.00, 10),\n('Mouse Logitech', 'Electrónica', 25.00, 50),\n('Teclado Mecánico', 'Electrónica', 45.00, 30),\n('Monitor 27 pulgadas', 'Electrónica', 250.00, 15),\n('Silla Ergonómica', 'Muebles', 150.00, 20),\n('Escritorio', 'Muebles', 300.00, 10);"
+        },
+        "testSuite": [
+          {
+            "id": "test-1",
+            "description": "Seleccionar productos de electrónica",
+            "query": "SELECT * FROM productos WHERE categoria = 'Electrónica';",
+            "expected": [
+              { "id": 1, "nombre": "Laptop Dell", "categoria": "Electrónica", "precio": 800.00, "stock": 10 },
+              { "id": 2, "nombre": "Mouse Logitech", "categoria": "Electrónica", "precio": 25.00, "stock": 50 },
+              { "id": 3, "nombre": "Teclado Mecánico", "categoria": "Electrónica", "precio": 45.00, "stock": 30 },
+              { "id": 4, "nombre": "Monitor 27 pulgadas", "categoria": "Electrónica", "precio": 250.00, "stock": 15 }
+            ]
+          },
+          {
+            "id": "test-2",
+            "description": "Producto más caro",
+            "query": "SELECT MAX(precio) as precio_maximo FROM productos;",
+            "expected": [
+              { "precio_maximo": 800.00 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-4",
+      "title": "Examen Parcial 1 - NoSQL y Avanzado",
+      "type": "teorico-quiz",
+      "order": 4,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Examen Parcial 1 - Bases de Datos 2\n\nEste examen evalúa los conocimientos adquiridos en las unidades 1 a 3:\n\n1. PostgreSQL Avanzado\n2. NoSQL y Documentos JSON\n3. Índices y Optimización en PostgreSQL\n\n## Instrucciones\n\n- Responde todas las preguntas\n- Cada respuesta correcta suma puntos\n- Necesitas un 70% para aprobar\n- Puedes repetir el examen si no apruebas",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "pe2-1-q1",
+            "question": "¿Qué tipo de dato en PostgreSQL permite almacenar documentos JSON de forma eficiente?",
+            "options": [
+              { "id": "a", "text": "JSONB", "correct": true },
+              { "id": "b", "text": "TEXT", "correct": false },
+              { "id": "c", "text": "INTEGER", "correct": false },
+              { "id": "d", "text": "BOOLEAN", "correct": false }
+            ],
+            "explanation": "JSONB almacena documentos JSON en formato binario, permitiendo consulta y indexación eficiente."
+          },
+          {
+            "type": "quiz",
+            "id": "pe2-1-q2",
+            "question": "¿Qué índice es el más adecuado para consultas de igualdad en una columna simple?",
+            "options": [
+              { "id": "a", "text": "B-tree", "correct": true },
+              { "id": "b", "text": "GIN", "correct": false },
+              { "id": "c", "text": "GiST", "correct": false },
+              { "id": "d", "text": "BRIN", "correct": false }
+            ],
+            "explanation": "El índice B-tree es el predeterminado en PostgreSQL y es el más adecuado para consultas de igualdad y rangos en columnas simples."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-5",
+      "title": "NoSQL Avanzado",
+      "type": "teorico-quiz",
+      "order": 5,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# NoSQL Avanzado\n\nMás allá de los conceptos básicos de bases de datos NoSQL, existen conceptos avanzados para manejar grandes volúmenes de datos distribuidos.\n\n## Escalabilidad Horizontal\n\nA diferencia de las bases de datos relacionales tradicionales que escalan verticalmente (agregar más recursos a un servidor), las bases de datos NoSQL están diseñadas para escalar horizontalmente (agregar más servidores al cluster).\n\n## Sharding\n\nEl **sharding** es la partición horizontal de datos entre múltiples servidores. Cada shard contiene un subconjunto de los datos, permitiendo distribuir la carga.\n\n## Replicación\n\nLa **replicación** mantiene copias de los datos en múltiples servidores para:\n- Disponibilidad alta\n- Tolerancia a fallos\n- Lecturas distribuidas\n\n## Modelo BASE\n\nA diferencia del modelo ACID de las bases relacionales, muchas bases NoSQL siguen el modelo **BASE**:\n- **Basically Available:** Siempre disponible\n- **Soft state:** El estado puede cambiar con el tiempo\n- **Eventual consistency:** Eventualmente consistente\n\n---\n\n## Ejemplo de arquitectura NoSQL\n\nUna plataforma de redes sociales puede usar:\n- MongoDB para perfiles de usuarios (documentos flexibles)\n- Redis para sesiones y caché (clave-valor)\n- Cassandra para mensajes y actividad (columnas familiares)\n- Neo4j para red de amistades (grafo)",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q5",
+            "question": "¿Qué es el modelo BASE en bases de datos NoSQL?",
+            "options": [
+              { "id": "a", "text": "Basically Available, Soft state, Eventual consistency", "correct": true },
+              { "id": "b", "text": "Atomicity, Consistency, Isolation, Durability", "correct": false },
+              { "id": "c", "text": "Basic, Advanced, Simple, Easy", "correct": false },
+              { "id": "d", "text": "Binary, ASCII, Scalar, Encoded", "correct": false }
+            ],
+            "explanation": "BASE es un modelo de consistencia flexible usado en sistemas distribuidos: Basically Available, Soft state, Eventual consistency."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-6",
+      "title": "Índices y Consultas Complejas en PostgreSQL",
+      "type": "teorico-quiz",
+      "order": 6,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Índices y Consultas Complejas en PostgreSQL\n\nMás allá de los índices básicos, PostgreSQL ofrece tipos de índices especializados para diferentes escenarios.\n\n## Tipos de Índices Avanzados\n\n### GiST (Generalized Search Tree)\nIdeal para tipos de datos complejos como datos geométricos, texto completo y rangos.\n\n### GIN (Generalized Inverted Index)\nIdeal para valores compuestos como arrays y documentos JSONB. Útil cuando una columna puede contener múltiples valores.\n\n### BRIN (Block Range Index)\nIdeal para tablas muy grandes donde los datos están ordenados naturalmente (por ejemplo, por fecha de creación).\n\n## Consultas con CTE (Common Table Expressions)\n\n```sql\nWITH ventas_por_cliente AS (\n  SELECT cliente_id, SUM(monto) as total_ventas\n  FROM pedidos\n  GROUP BY cliente_id\n)\nSELECT c.nombre, v.total_ventas\nFROM clientes c\nJOIN ventas_por_cliente v ON c.id = v.cliente_id\nWHERE v.total_ventas > 1000;\n```\n\n## Consultas Recursivas con CTE\n\n```sql\nWITH RECURSIVE jerarquia AS (\n  SELECT id, nombre, jefe_id, 1 as nivel\n  FROM empleados\n  WHERE jefe_id IS NULL\n  UNION ALL\n  SELECT e.id, e.nombre, e.jefe_id, j.nivel + 1\n  FROM empleados e\n  JOIN jerarquia j ON e.jefe_id = j.id\n)\nSELECT * FROM jerarquia;\n```\n\n---\n\n## Funciones Ventana (Window Functions)\n\n```sql\nSELECT nombre, salario, departamento,\n       AVG(salario) OVER (PARTITION BY departamento) as salario_promedio_depto\nFROM empleados;\n```",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q6",
+            "question": "¿Qué índice de PostgreSQL es más adecuado para consultar documentos JSONB?",
+            "options": [
+              { "id": "a", "text": "GIN", "correct": true },
+              { "id": "b", "text": "B-tree", "correct": false },
+              { "id": "c", "text": "BRIN", "correct": false },
+              { "id": "d", "text": "Hash", "correct": false }
+            ],
+            "explanation": "El índice GIN (Generalized Inverted Index) es el más adecuado para consultar documentos JSONB y arrays, ya que indexa cada clave-valor dentro del documento."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-7",
+      "title": "Consultas Complejas y CTEs",
+      "type": "teorico-quiz",
+      "order": 7,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Consultas Complejas y CTEs\n\nLas **CTE (Common Table Expressions)** son consultas temporales con nombre que pueden referenciarse dentro de una consulta principal, mejorando la legibilidad y permitiendo consultas recursivas.\n\n## Sintaxis Básica\n\n```sql\nWITH nombre_cte AS (\n  SELECT columna1, columna2\n  FROM tabla\n  WHERE condicion\n)\nSELECT *\nFROM nombre_cte\nWHERE columna2 > 100;\n```\n\n## Ventajas de las CTE\n\n- Mejor legibilidad del código\n- Reutilización de subconsultas dentro de la misma consulta\n- Permiten consultas recursivas\n- Más fáciles de mantener que subconsultas anidadas\n\n## Ejemplo Práctico\n\n```sql\nWITH ventas_mensuales AS (\n  SELECT DATE_TRUNC('month', fecha_pedido) as mes,\n         SUM(monto) as total_ventas\n  FROM pedidos\n  GROUP BY DATE_TRUNC('month', fecha_pedido)\n),\nventas_altas AS (\n  SELECT mes, total_ventas\n  FROM ventas_mensuales\n  WHERE total_ventas > 10000\n)\nSELECT mes, total_ventas\nFROM ventas_altas\nORDER BY mes;\n```\n\n## Funciones Ventana (Window Functions)\n\nLas funciones ventana permiten realizar cálculos sobre un conjunto de filas relacionadas con la fila actual, sin agrupar las filas.\n\n```sql\nSELECT nombre, salario, departamento,\n       AVG(salario) OVER (PARTITION BY departamento) as salario_promedio_depto,\n       RANK() OVER (ORDER BY salario DESC) as rango_salario\nFROM empleados;\n```\n\nFunciones ventana comunes:\n- `ROW_NUMBER()`: Número secuencial de fila\n- `RANK()`: Rangos con saltos para empates\n- `DENSE_RANK()`: Rangos consecutivos sin saltos\n- `LEAD()`: Accede a la siguiente fila\n- `LAG()`: Accede a la fila anterior",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q7",
+            "question": "¿Qué permite hacer una CTE (Common Table Expression)?",
+            "options": [
+              { "id": "a", "text": "Definir una consulta temporal con nombre reutilizable dentro de otra consulta", "correct": true },
+              { "id": "b", "text": "Crear tablas permanentes", "correct": false },
+              { "id": "c", "text": "Eliminar datos permanentemente", "correct": false },
+              { "id": "d", "text": "Optimizar índices automáticamente", "correct": false }
+            ],
+            "explanation": "Una CTE define un conjunto de resultados temporal con nombre que puede referenciarse dentro de una consulta SELECT, INSERT, UPDATE o DELETE principal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-8",
+      "title": "Examen Parcial 2 - Tuning y Mantenimiento",
+      "type": "teorico-quiz",
+      "order": 8,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Examen Parcial 2 - Bases de Datos 2\n\nEste examen evalúa los conocimientos adquiridos en las unidades 4 a 7:\n\n4. NoSQL Avanzado\n5. Índices y Consultas Complejas en PostgreSQL\n6. Consultas Complejas y CTEs\n7. Replicación y Alta Disponibilidad\n\n## Instrucciones\n\n- Responde todas las preguntas\n- Cada respuesta correcta suma puntos\n- Necesitas un 70% para aprobar\n- Puedes repetir el examen si no apruebas",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "pe2-2-q1",
+            "question": "¿Qué índice de PostgreSQL es más adecuado para consultar documentos JSONB?",
+            "options": [
+              { "id": "a", "text": "GIN", "correct": true },
+              { "id": "b", "text": "B-tree", "correct": false },
+              { "id": "c", "text": "BRIN", "correct": false },
+              { "id": "d", "text": "Hash", "correct": false }
+            ],
+            "explanation": "El índice GIN indexa cada clave-valor dentro de documentos JSONB, permitiendo consultas eficientes sobre contenido JSON."
+          },
+          {
+            "type": "quiz",
+            "id": "pe2-q2",
+            "question": "¿Qué permite hacer una CTE (Common Table Expression)?",
+            "options": [
+              { "id": "a", "text": "Definir una consulta temporal con nombre reutilizable", "correct": true },
+              { "id": "b", "text": "Crear tablas permanentes", "correct": false },
+              { "id": "c", "text": "Eliminar datos de forma permanente", "correct": false },
+              { "id": "d", "text": "Optimizar índices automáticamente", "correct": false }
+            ],
+            "explanation": "Una CTE define un conjunto de resultados temporal con nombre que puede referenciarse dentro de una consulta principal, mejorando la legibilidad y permitiendo consultas recursivas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-9",
+      "title": "Migración y ETL",
+      "type": "teorico-quiz",
+      "order": 9,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Migración y ETL\n\nLa **migración de bases de datos** es el proceso de mover datos de un sistema a otro. El proceso **ETL** (Extract, Transform, Load) es fundamental para integrar datos de múltiples fuentes.\n\n## Proceso ETL\n\n### Extracción (Extract)\nExtraer datos de sistemas fuente (bases de datos, archivos, APIs, etc.).\n\n### Transformación (Transform)\nLimpiar, validar y transformar los datos al formato destino.\n\n### Carga (Load)\nCargar los datos transformados en el sistema destino.\n\n## Estrategias de Migración\n\n### Big Bang\nMigrar todos los datos de una vez. Rápido pero riesgoso.\n\n### Migración por Etapas\nMigrar por módulos o departamentos gradualmente.\n\n### Migración Paralela\nEjecutar ambos sistemas en paralelo durante un período de transición.\n\n## Herramientas Comunes\n\n- **pg_dump / pg_restore:** Para respaldo y restauración de PostgreSQL\n- **Apache NiFi:** Para flujos de datos ETL\n- **Talend:** Plataforma de integración de datos\n- **AWS DMS:** Servicio de migración de bases de datos de Amazon\n\n---\n\n## Consideraciones de Migración\n\n- Validación de integridad de datos antes y después\n- Pruebas en entorno de staging\n- Plan de reversión (rollback)\n- Ventanas de mantenimiento\n- Capacitación de usuarios",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "q9",
+            "question": "¿Qué significa ETL en el contexto de migración de datos?",
+            "options": [
+              { "id": "a", "text": "Extract, Transform, Load", "correct": true },
+              { "id": "b", "text": "Extract, Transfer, Load", "correct": false },
+              { "id": "c", "text": "Enter, Transform, Load", "correct": false },
+              { "id": "d", "text": "Export, Transform, Load", "correct": false }
+            ],
+            "explanation": "ETL significa Extract (extraer), Transform (transformar) y Load (cargar), el proceso estándar para integrar datos de múltiples fuentes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-10",
+      "title": "Examen Final - Arquitectura de Datos",
+      "type": "teorico-quiz",
+      "order": 10,
+      "content": {
+        "type": "teorico-quiz",
+        "markdown": "# Examen Final - Bases de Datos 2 - PostgreSQL + NoSQL\n\nEste examen evalúa todos los conocimientos del curso:\n\n1. PostgreSQL Avanzado\n2. NoSQL y Documentos JSON\n3. Índices y Optimización en PostgreSQL\n4. NoSQL Avanzado\n5. Índices y Consultas Complejas en PostgreSQL\n6. Consultas Complejas y CTEs\n7. Replicación y Alta Disponibilidad\n8. Migración y ETL\n\n## Instrucciones\n\n- Responde todas las preguntas\n- Necesitas un 70% para aprobar y completar el curso\n- El examen es acumulativo y cubre todo el contenido",
+        "quiz": [
+          {
+            "type": "quiz",
+            "id": "ef-q1",
+            "question": "¿Qué tipo de dato en PostgreSQL permite almacenar y consultar documentos JSON de forma eficiente?",
+            "options": [
+              { "id": "a", "text": "JSONB", "correct": true },
+              { "id": "b", "text": "TEXT", "correct": false },
+              { "id": "c", "text": "INTEGER", "correct": false },
+              { "id": "d", "text": "BOOLEAN", "correct": false }
+            ],
+            "explanation": "JSONB almacena documentos JSON en formato binario, permitiendo consulta y indexación eficiente."
+          },
+          {
+            "type": "quiz",
+            "id": "ef-q2",
+            "question": "¿Qué índice es el más adecuado para consultar documentos JSONB?",
+            "options": [
+              { "id": "a", "text": "GIN", "correct": true },
+              { "id": "b", "text": "B-tree", "correct": false },
+              { "id": "c", "text": "BRIN", "correct": false },
+              { "id": "d", "text": "Hash", "correct": false }
+            ],
+            "explanation": "El índice GIN es el más adecuado para consultar documentos JSONB y arrays."
+          },
+          {
+            "type": "quiz",
+            "id": "ef-q3",
+            "question": "¿Qué significa ETL en el contexto de migración de datos?",
+            "options": [
+              { "id": "a", "text": "Extract, Transform, Load", "correct": true },
+              { "id": "b", "text": "Extract, Transfer, Load", "correct": false },
+              { "id": "c", "text": "Enter, Transform, Load", "correct": false },
+              { "id": "d", "text": "Export, Transform, Load", "correct": false }
+            ],
+            "explanation": "ETL significa Extract (extraer), Transform (transformar) y Load (cargar), el proceso estándar para integrar datos de múltiples fuentes."
+          }
+        ]
+      }
+    }
+  ],
+  "exams": {
+    "partial": [
+      {
+        "id": "partial-1",
+        "title": "Examen Parcial 1 - NoSQL y Avanzado",
+        "unitsCovered": ["unit-1", "unit-2", "unit-3"],
+        "questions": [
+          {
+            "type": "quiz",
+            "id": "pe2-1-q1",
+            "question": "¿Qué tipo de dato en PostgreSQL permite almacenar documentos JSON de forma eficiente?",
+            "options": [
+              { "id": "a", "text": "JSONB", "correct": true },
+              { "id": "b", "text": "TEXT", "correct": false },
+              { "id": "c", "text": "INTEGER", "correct": false },
+              { "id": "d", "text": "BOOLEAN", "correct": false }
+            ]
+          },
+          {
+            "type": "quiz",
+            "id": "pe2-1-q2",
+            "question": "¿Qué índice es el más adecuado para consultas de igualdad en una columna simple?",
+            "options": [
+              { "id": "a", "text": "B-tree", "correct": true },
+              { "id": "b", "text": "GIN", "correct": false },
+              { "id": "c", "text": "GiST", "correct": false },
+              { "id": "d", "text": "BRIN", "correct": false }
+            ]
+          }
+        ],
+        "passingScore": 70
+      },
+      {
+        "id": "partial-2",
+        "title": "Examen Parcial 2 - Tuning y Mantenimiento",
+        "unitsCovered": ["unit-4", "unit-5", "unit-6", "unit-7"],
+        "questions": [
+          {
+            "type": "quiz",
+            "id": "pe2-2-q1",
+            "question": "¿Qué índice de PostgreSQL es más adecuado para consultar documentos JSONB?",
+            "options": [
+              { "id": "a", "text": "GIN", "correct": true },
+              { "id": "b", "text": "B-tree", "correct": false },
+              { "id": "c", "text": "BRIN", "correct": false },
+              { "id": "d", "text": "Hash", "correct": false }
+            ]
+          },
+          {
+            "type": "quiz",
+            "id": "pe2-2-q2",
+            "question": "¿Qué permite hacer una CTE (Common Table Expression)?",
+            "options": [
+              { "id": "a", "text": "Definir una consulta temporal con nombre reutilizable", "correct": true },
+              { "id": "b", "text": "Crear tablas permanentes", "correct": false },
+              { "id": "c", "text": "Eliminar datos permanentemente", "correct": false },
+              { "id": "d", "text": "Optimizar índices automáticamente", "correct": false }
+            ]
+          }
+        ],
+        "passingScore": 70
+      }
+    ],
+    "final": {
+      "title": "Examen Final - Bases de Datos 2 - PostgreSQL + NoSQL",
+      "questions": [
+        {
+          "type": "quiz",
+          "id": "ef-q1",
+          "question": "¿Qué tipo de dato en PostgreSQL permite almacenar documentos JSON de forma eficiente?",
+          "options": [
+            { "id": "a", "text": "JSONB", "correct": true },
+            { "id": "b", "text": "TEXT", "correct": false },
+            { "id": "c", "text": "INTEGER", "correct": false },
+            { "id": "d", "text": "BOOLEAN", "correct": false }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "ef-q2",
+          "question": "¿Qué índice es el más adecuado para consultar documentos JSONB?",
+          "options": [
+            { "id": "a", "text": "GIN", "correct": true },
+            { "id": "b", "text": "B-tree", "correct": false },
+            { "id": "c", "text": "BRIN", "correct": false },
+            { "id": "d", "text": "Hash", "correct": false }
+          ]
+        },
+        {
+          "type": "quiz",
+          "id": "ef-q3",
+          "question": "¿Qué significa ETL en el contexto de migración de datos?",
+          "options": [
+            { "id": "a", "text": "Extract, Transform, Load", "correct": true },
+            { "id": "b", "text": "Extract, Transfer, Load", "correct": false },
+            { "id": "c", "text": "Enter, Transform, Load", "correct": false },
+            { "id": "d", "text": "Export, Transform, Load", "correct": false }
+          ]
+        }
+      ],
+      "passingScore": 70
+    }
+  }
+}
